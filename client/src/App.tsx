@@ -1,8 +1,9 @@
 
 import { useState } from 'react';
-import { Button, ConfigProvider } from 'antd';
+import { Button, ConfigProvider, Tag } from 'antd';
 import ruRU from 'antd/locale/ru_RU';
 
+import { NEWS_CATEGORIES } from './data/categories';
 import { ProfileModal } from './features/profile/ProfileModal';
 import { useAppStore } from './store/useAppStore';
 import {
@@ -42,9 +43,21 @@ export default function App() {
               Знак зодиака: {getZodiacSign(profile.birthDate)}
             </p>
 
-            <p>
-              Интересы: {profile.interests.join(', ')}
-            </p>
+            <div style={{ marginBottom: 16 }}>
+              <p>Ваши интересы:</p>
+
+              {profile.interests.map((interest) => {
+                const category = NEWS_CATEGORIES.find(
+                  (item) => item.value === interest
+                );
+
+                return (
+                  <Tag key={interest} color="purple">
+                    {category?.emoji} {category?.label ?? interest}
+                  </Tag>
+                );
+              })}
+            </div>
 
             <Button
               type="primary"
