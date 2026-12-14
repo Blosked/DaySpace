@@ -57,3 +57,11 @@ export interface RankedNewsArticle extends NewsArticle {
   adaptationScore: number;
   freshnessScore: number;
 }
+
+export interface NewsResponse {
+  articles: NewsArticle[];
+  updatedAt: string;
+  cached: boolean;
+  stale: boolean;
+  failedSources: string[];
+}

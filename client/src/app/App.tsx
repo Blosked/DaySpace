@@ -9,9 +9,9 @@ import { AffirmationWidget } from '../features/affirmation/AffirmationWidget';
 import { HoroscopeWidget } from '../features/horoscope/HoroscopeWidget';
 import { TarotWidget } from '../features/tarot/TarotWidget';
 import { DiceWidget } from '../features/dice/DiceWidget';
+import { NewsWidget } from '../features/news/NewsWidget';
 import {
-  UserRound,
-  Newspaper
+  UserRound
 } from 'lucide-react';
 
 import { Header } from '../components/Header/Header';
@@ -125,13 +125,8 @@ export default function App() {
 
         <DiceWidget />
 
-          <Widget
-            title="Новости для вас"
-            icon={<Newspaper />}
-            className="dashboard__news"
-          >
-            <Empty description="Новости в разработке" />
-          </Widget>
+        <NewsWidget />
+
         </div>
 
         <footer className="dashboard__footer">

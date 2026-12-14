@@ -3,15 +3,17 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 
+import newsRoutes from './routes/newsRoutes.js';
+
 dotenv.config();
 
 const app = express();
+
 const PORT = Number(process.env.PORT) || 3001;
 
 app.use(cors());
 app.use(express.json());
 
-// Корневой маршрут
 app.get('/', (_req, res) => {
   res.json({
     name: 'DaySpace API',
@@ -19,11 +21,11 @@ app.get('/', (_req, res) => {
     status: 'running',
     endpoints: {
       health: '/api/health',
+      news: '/api/news',
     },
   });
 });
 
-// Проверка работоспособности сервера
 app.get('/api/health', (_req, res) => {
   res.json({
     status: 'ok',
@@ -32,6 +34,10 @@ app.get('/api/health', (_req, res) => {
   });
 });
 
+app.use('/api/news', newsRoutes);
+
 app.listen(PORT, () => {
-  console.log(`DaySpace API: http://localhost:${PORT}`);
+  console.log(
+    `DaySpace API running on http://localhost:${PORT}`
+  );
 });
