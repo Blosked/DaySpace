@@ -2,6 +2,10 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import dayjs from 'dayjs';
+import {
+  isFutureDate,
+  isHabitActiveOnDate,
+} from '../utils/habits';
 
 import type {
   UserProfile,
@@ -73,69 +77,104 @@ export const useAppStore = create<AppState>()(
         set({ selectedDate }),
 
       // Habits
-      addHabit: (title) => {
+
+    addHabit: (title) =>
+    set((state) => {
         const normalizedTitle = title.trim();
 
-        if (!normalizedTitle) return;
+        if (
+        !normalizedTitle ||
+        normalizedTitle.length > 80
+        ) {
+        return state;
+        }
 
-        set((state) => ({
-          habits: [
+        const duplicate = state.habits.some(
+        (habit) =>
+            !habit.archivedAt &&
+            habit.title.toLowerCase() ===
+            normalizedTitle.toLowerCase()
+        );
+
+        if (duplicate) {
+        return state;
+        }
+
+        return {
+        habits: [
             ...state.habits,
             {
-              id: crypto.randomUUID(),
-              title: normalizedTitle,
-              createdAt: dayjs().format('YYYY-MM-DD'),
+            id: crypto.randomUUID(),
+            title: normalizedTitle,
+            createdAt: dayjs().format('YYYY-MM-DD'),
             },
-          ],
-        }));
-      },
+        ],
+        };
+    }),
 
-      archiveHabit: (habitId) =>
+
+
+        archiveHabit: (habitId) =>
         set((state) => ({
-          habits: state.habits.map((habit) =>
-            habit.id === habitId
-              ? {
-                  ...habit,
-                  archivedAt: dayjs().format('YYYY-MM-DD'),
+            habits: state.habits.map((habit) =>
+            habit.id === habitId && !habit.archivedAt
+                ? {
+                    ...habit,
+                    archivedAt: dayjs().format('YYYY-MM-DD'),
                 }
-              : habit
-          ),
+                : habit
+            ),
         })),
 
-      toggleHabit: (habitId, date) =>
-        set((state) => {
-          const existing = state.habitCompletions.find(
-            (item) =>
-              item.habitId === habitId &&
-              item.date === date
-          );
 
-          if (existing) {
+        //toggleHabit
+        toggleHabit: (habitId, date) =>
+        set((state) => {
+            const habit = state.habits.find(
+            (item) => item.id === habitId
+            );
+
+            if (
+            !habit ||
+            isFutureDate(date) ||
+            !isHabitActiveOnDate(habit, date)
+            ) {
+            return state;
+            }
+
+            const existing = state.habitCompletions.find(
+            (item) =>
+                item.habitId === habitId &&
+                item.date === date
+            );
+
+            if (existing) {
             return {
-              habitCompletions: state.habitCompletions.map(
-                (item) =>
-                  item.habitId === habitId &&
-                  item.date === date
+                habitCompletions:
+                state.habitCompletions.map((item) =>
+                    item.habitId === habitId &&
+                    item.date === date
                     ? {
                         ...item,
                         completed: !item.completed,
-                      }
+                        }
                     : item
-              ),
+                ),
             };
-          }
+            }
 
-          return {
+            return {
             habitCompletions: [
-              ...state.habitCompletions,
-              {
+                ...state.habitCompletions,
+                {
                 habitId,
                 date,
                 completed: true,
-              },
+                },
             ],
-          };
+            };
         }),
+
 
       // Entertainment
       setTarotCard: (date, cardId) =>

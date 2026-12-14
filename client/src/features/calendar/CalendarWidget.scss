@@ -1,0 +1,139 @@
+.ant-picker-calendar-mode-switch {
+  display: none;
+}
+.calendar-widget {
+  .ant-picker-calendar {
+    background: transparent;
+  }
+
+  .ant-picker-calendar-header {
+    padding: 0 0 16px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ant-picker-content {
+    table-layout: fixed;
+
+    th {
+      padding-bottom: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--color-text-secondary);
+    }
+  }
+
+  .ant-picker-cell {
+    padding: 3px 0;
+  }
+
+  .ant-picker-cell-inner {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 24px;
+    height: 34px;
+    line-height: 34px;
+
+    border-radius: var(--radius-sm);
+  }
+
+  .ant-picker-cell:not(.ant-picker-cell-in-view) {
+    color: #b9b9c5;
+  }
+
+  .ant-picker-cell-in-view.ant-picker-cell-selected {
+    .ant-picker-cell-inner {
+      color: #ffffff;
+      background: var(--color-primary);
+    }
+  }
+
+  .ant-picker-cell-in-view.ant-picker-cell-today {
+    .ant-picker-cell-inner::before {
+      border-radius: var(--radius-sm);
+    }
+  }
+
+  &__indicator {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+
+    width: 5px;
+    height: 5px;
+
+    transform: translateX(-50%);
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    &--active {
+      background: #e9a23b;
+    }
+
+    &--complete {
+      background: var(--color-success);
+    }
+  }
+
+  &__selected {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    padding: 14px;
+    margin-top: 16px;
+
+    background: var(--color-primary-light);
+    border-radius: var(--radius-md);
+
+    span {
+      font-size: 12px;
+      color: var(--color-text-secondary);
+    }
+
+    strong {
+      font-size: 15px;
+      color: var(--color-primary);
+    }
+  }
+
+  &__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 14px;
+
+    font-size: 11px;
+    color: var(--color-text-secondary);
+
+    span {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+  }
+
+  &__dot {
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    &--partial {
+      background: #e9a23b;
+    }
+
+    &--complete {
+      background: var(--color-success);
+    }
+  }
+}

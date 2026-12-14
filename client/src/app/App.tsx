@@ -3,11 +3,11 @@ import { useState } from 'react';
 import { ConfigProvider, Empty, Tag } from 'antd';
 import ruRU from 'antd/locale/ru_RU';
 import dayjs from 'dayjs';
+import { CalendarWidget } from '../features/calendar/CalendarWidget';
+import { HabitsWidget } from '../features/habits/HabitsWidget';
 
 import {
   UserRound,
-  CalendarDays,
-  ListChecks,
   Sparkles,
   MoonStar,
   Layers,
@@ -114,21 +114,9 @@ export default function App() {
             )}
           </Widget>
 
-          <Widget
-            title="Календарь"
-            icon={<CalendarDays />}
-            className="dashboard__calendar"
-          >
-            <Empty description="Календарь в разработке" />
-          </Widget>
+        <CalendarWidget />
 
-          <Widget
-            title="Мои привычки"
-            icon={<ListChecks />}
-            className="dashboard__habits"
-          >
-            <Empty description="Пока нет привычек" />
-          </Widget>
+        <HabitsWidget />
 
           <Widget
             title="Аффирмация дня"
