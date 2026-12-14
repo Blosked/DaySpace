@@ -4,10 +4,9 @@ import { App as AntApp, ConfigProvider, Empty, Tag } from 'antd';
 import ruRU from 'antd/locale/ru_RU';
 import dayjs from 'dayjs';
 import { UserRound } from 'lucide-react';
-
+import { AnalyticsWidget } from '../features/analytics/AnalyticsWidget';
 import { Header } from '../components/Header/Header';
 import { Widget } from '../components/Widget/Widget';
-
 import { ProfileModal } from '../features/profile/ProfileModal';
 import { CalendarWidget } from '../features/calendar/CalendarWidget';
 import { HabitsWidget } from '../features/habits/HabitsWidget';
@@ -119,6 +118,7 @@ export default function App() {
             <HoroscopeWidget />
             <TarotWidget />
             <DiceWidget />
+            <AnalyticsWidget />
             <NewsWidget />
           </div>
 
