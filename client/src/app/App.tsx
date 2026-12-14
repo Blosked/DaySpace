@@ -5,14 +5,13 @@ import ruRU from 'antd/locale/ru_RU';
 import dayjs from 'dayjs';
 import { CalendarWidget } from '../features/calendar/CalendarWidget';
 import { HabitsWidget } from '../features/habits/HabitsWidget';
-
+import { AffirmationWidget } from '../features/affirmation/AffirmationWidget';
+import { HoroscopeWidget } from '../features/horoscope/HoroscopeWidget';
+import { TarotWidget } from '../features/tarot/TarotWidget';
+import { DiceWidget } from '../features/dice/DiceWidget';
 import {
   UserRound,
-  Sparkles,
-  MoonStar,
-  Layers,
-  Dices,
-  Newspaper,
+  Newspaper
 } from 'lucide-react';
 
 import { Header } from '../components/Header/Header';
@@ -118,40 +117,13 @@ export default function App() {
 
         <HabitsWidget />
 
-          <Widget
-            title="Аффирмация дня"
-            icon={<Sparkles />}
-            className="dashboard__affirmation"
-          >
-            <p>
-              Каждый маленький шаг приближает меня
-              к большой цели.
-            </p>
-          </Widget>
+        <AffirmationWidget />
 
-          <Widget
-            title="Гороскоп"
-            icon={<MoonStar />}
-            className="dashboard__horoscope"
-          >
-            <Empty description="Гороскоп в разработке" />
-          </Widget>
+        <HoroscopeWidget />
 
-          <Widget
-            title="Карта Таро"
-            icon={<Layers />}
-            className="dashboard__tarot"
-          >
-            <Empty description="Таро в разработке" />
-          </Widget>
+        <TarotWidget />
 
-          <Widget
-            title="Кубик удачи"
-            icon={<Dices />}
-            className="dashboard__dice"
-          >
-            <Empty description="Кубик в разработке" />
-          </Widget>
+        <DiceWidget />
 
           <Widget
             title="Новости для вас"

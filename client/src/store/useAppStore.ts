@@ -2,6 +2,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import dayjs from 'dayjs';
+import { TAROT_CARDS } from '../data/tarot';
 import {
   isFutureDate,
   isHabitActiveOnDate,
@@ -177,49 +178,65 @@ export const useAppStore = create<AppState>()(
 
 
       // Entertainment
-      setTarotCard: (date, cardId) =>
-        set((state) => {
-          if (state.dailyActivities[date]?.tarotCardId) {
-            return state;
-          }
 
-          return {
+
+        setTarotCard: (date, cardId) =>
+        set((state) => {
+            const activity = state.dailyActivities[date];
+
+            const validCard = TAROT_CARDS.some(
+            (card) => card.id === cardId
+            );
+
+            if (
+            activity?.tarotCardId ||
+            isFutureDate(date) ||
+            !validCard
+            ) {
+            return state;
+            }
+
+            return {
             dailyActivities: {
-              ...state.dailyActivities,
-              [date]: {
-                ...state.dailyActivities[date],
+                ...state.dailyActivities,
+                [date]: {
+                ...activity,
                 date,
                 tarotCardId: cardId,
-              },
+                },
             },
-          };
+            };
         }),
 
-      setDiceRoll: (date, value) =>
-        set((state) => {
-          if (state.dailyActivities[date]?.diceRoll) {
-            return state;
-          }
 
-          if (
+
+
+        setDiceRoll: (date, value) =>
+        set((state) => {
+            const activity = state.dailyActivities[date];
+
+            if (
+            activity?.diceRoll !== undefined ||
+            isFutureDate(date) ||
             !Number.isInteger(value) ||
             value < 1 ||
             value > 6
-          ) {
+            ) {
             return state;
-          }
+            }
 
-          return {
+            return {
             dailyActivities: {
-              ...state.dailyActivities,
-              [date]: {
-                ...state.dailyActivities[date],
+                ...state.dailyActivities,
+                [date]: {
+                ...activity,
                 date,
                 diceRoll: value,
-              },
+                },
             },
-          };
+            };
         }),
+
 
       // News adaptation
       setNewsFeedback: (articleId, category, value) =>

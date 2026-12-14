@@ -1,0 +1,105 @@
+
+.dice-widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+
+  &__stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 190px;
+  }
+
+  &__result {
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  &__caption {
+    text-align: center;
+    font-size: 11px;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+  }
+}
+
+.dice {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
+
+  width: 112px;
+  height: 112px;
+
+  padding: 18px;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff,
+    #e8e3ff
+  );
+
+  border: 1px solid #c6bdf4;
+  border-radius: 22px;
+
+  box-shadow:
+    0 7px 0 #c6bdf4,
+    0 14px 24px rgba(99, 91, 219, 0.15);
+
+  &__dot {
+    width: 100%;
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+    background: transparent;
+
+    &--visible {
+      background: var(--color-primary);
+      box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.12);
+    }
+  }
+
+  &__placeholder {
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 42px;
+    font-weight: 600;
+    color: var(--color-primary);
+  }
+
+  &--rolled {
+    animation: dice-roll 0.55s ease-out;
+  }
+}
+
+@keyframes dice-roll {
+  0% {
+    transform: rotate(-90deg) scale(0.65);
+    opacity: 0.4;
+  }
+
+  60% {
+    transform: rotate(12deg) scale(1.1);
+  }
+
+  100% {
+    transform: rotate(0) scale(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dice--rolled {
+    animation: none;
+  }
+}
