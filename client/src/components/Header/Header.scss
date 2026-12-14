@@ -1,0 +1,70 @@
+
+.app-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+
+  &__container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    max-width: var(--container-width);
+    min-height: 72px;
+
+    margin: 0 auto;
+    padding: 12px 32px;
+  }
+
+  &__brand,
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    color: #ffffff;
+    background: var(--color-primary);
+    border-radius: var(--radius-md);
+  }
+
+  &__name {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  &__profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: auto;
+  }
+
+  &__username {
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+}
+
+@media (max-width: 576px) {
+  .app-header {
+    &__container {
+      padding: 12px 16px;
+    }
+
+    &__username {
+      display: none;
+    }
+  }
+}

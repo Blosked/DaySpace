@@ -1,0 +1,132 @@
+
+.dashboard {
+  max-width: var(--container-width);
+
+  margin: 0 auto;
+  padding: 32px;
+
+  &__welcome {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin-bottom: 28px;
+  }
+
+  &__title {
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 700;
+    letter-spacing: -0.8px;
+  }
+
+  &__description {
+    font-size: 15px;
+    color: var(--color-text-secondary);
+  }
+
+  &__date {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--color-text-secondary);
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  &__profile {
+    grid-column: span 4;
+  }
+
+  &__calendar {
+    grid-column: span 4;
+  }
+
+  &__habits {
+    grid-column: span 4;
+  }
+
+  &__affirmation {
+    grid-column: span 12;
+
+    background: linear-gradient(
+      120deg,
+      #eeebff,
+      #f7f3ff
+    );
+  }
+
+  &__horoscope,
+  &__tarot,
+  &__dice {
+    grid-column: span 4;
+  }
+
+  &__news {
+    grid-column: span 12;
+  }
+
+  &__footer {
+    padding: 32px 0 8px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--color-text-secondary);
+  }
+}
+
+.profile-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  &__name {
+    font-size: 20px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  &__details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    color: var(--color-text-secondary);
+  }
+
+  &__interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .dashboard {
+    &__profile,
+    &__calendar,
+    &__habits,
+    &__horoscope,
+    &__tarot,
+    &__dice {
+      grid-column: span 6;
+    }
+  }
+}
+
+@media (max-width: 700px) {
+  .dashboard {
+    padding: 20px 16px;
+
+    &__grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+
+      > * {
+        grid-column: 1 / -1;
+      }
+    }
+  }
+}
