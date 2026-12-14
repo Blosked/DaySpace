@@ -1,13 +1,32 @@
 
-import { Tag } from 'antd';
-import { ExternalLink } from 'lucide-react';
+import { Button, Tag } from 'antd';
+
+import {
+  ExternalLink,
+  ThumbsUp,
+  ThumbsDown,
+} from 'lucide-react';
+
 import dayjs from 'dayjs';
 
-import type { NewsArticle } from '../../types';
-import { NEWS_CATEGORIES } from '../../data/categories';
+import type {
+  RankedNewsArticle,
+} from '../../types';
+
+import {
+  NEWS_CATEGORIES,
+} from '../../data/categories';
+
+import {
+  useAppStore,
+} from '../../store/useAppStore';
+
+import {
+  RecommendationReason,
+} from './RecommendationReason';
 
 interface NewsCardProps {
-  article: NewsArticle;
+  article: RankedNewsArticle;
 }
 
 export function NewsCard({
@@ -16,6 +35,23 @@ export function NewsCard({
   const category = NEWS_CATEGORIES.find(
     (item) => item.value === article.category
   );
+
+  const feedback = useAppStore(
+    (state) =>
+      state.newsFeedback[article.id]?.value
+  );
+
+  const setNewsFeedback = useAppStore(
+    (state) => state.setNewsFeedback
+  );
+
+  const handleFeedback = (value: 1 | -1) => {
+    setNewsFeedback(
+      article.id,
+      article.category,
+      value
+    );
+  };
 
   return (
     <article className="news-card">
@@ -46,6 +82,8 @@ export function NewsCard({
         </p>
       )}
 
+      <RecommendationReason article={article} />
+
       <div className="news-card__footer">
         <time
           className="news-card__date"
@@ -65,6 +103,42 @@ export function NewsCard({
           Читать
           <ExternalLink size={14} />
         </a>
+      </div>
+
+      <div className="news-card__feedback">
+        <Button
+          size="small"
+          type={
+            feedback === 1
+              ? 'primary'
+              : 'default'
+          }
+          className={
+            feedback === 1
+              ? 'feedback-positive'
+              : ''
+          }
+          icon={<ThumbsUp size={14} />}
+          aria-pressed={feedback === 1}
+          onClick={() => handleFeedback(1)}
+        >
+          Интересно
+        </Button>
+
+        <Button
+          size="small"
+          danger={feedback === -1}
+          type={
+            feedback === -1
+              ? 'primary'
+              : 'default'
+          }
+          icon={<ThumbsDown size={14} />}
+          aria-pressed={feedback === -1}
+          onClick={() => handleFeedback(-1)}
+        >
+          Не интересно
+        </Button>
       </div>
     </article>
   );

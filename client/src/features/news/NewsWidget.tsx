@@ -1,16 +1,18 @@
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import {
   Alert,
   Button,
   Empty,
   Skeleton,
+  Tooltip,
 } from 'antd';
 
 import {
   Newspaper,
   RefreshCw,
+  SlidersHorizontal,
 } from 'lucide-react';
 
 import dayjs from 'dayjs';
@@ -19,10 +21,15 @@ import { Widget } from '../../components/Widget/Widget';
 import { useAppStore } from '../../store/useAppStore';
 import { useNews } from '../../hooks/useNews';
 import { NEWS_CATEGORIES } from '../../data/categories';
+import {
+  rankNews,
+  getPersonalNews,
+} from '../../utils/recommendations';
 
 import type { NewsCategory } from '../../types';
 
 import { NewsCard } from './NewsCard';
+import { AdaptationModal } from './AdaptationModal';
 
 import './NewsWidget.scss';
 
@@ -38,6 +45,10 @@ export function NewsWidget() {
     (state) => state.profile
   );
 
+  const feedback = useAppStore(
+    (state) => state.newsFeedback
+  );
+
   const {
     data,
     loading,
@@ -51,25 +62,45 @@ export function NewsWidget() {
   const [visibleCount, setVisibleCount] =
     useState(PAGE_SIZE);
 
-  const articles = data?.articles ?? [];
+  const [adaptationOpen, setAdaptationOpen] =
+    useState(false);
 
-  const filteredArticles = articles.filter(
-    (article) => {
-      if (filter === 'all') {
-        return true;
-      }
-
-      if (filter === 'personal') {
-        return (
-          profile?.interests.includes(
-            article.category
-          ) ?? true
-        );
-      }
-
-      return article.category === filter;
-    }
+  const rankedArticles = useMemo(
+    () =>
+      rankNews(
+        data?.articles ?? [],
+        profile?.interests ?? [],
+        feedback
+      ),
+    [data, profile, feedback]
   );
+
+
+
+
+const filteredArticles = useMemo(() => {
+  if (filter === 'personal') {
+    return getPersonalNews(
+      rankedArticles,
+      profile?.interests ?? []
+    );
+  }
+
+  return rankedArticles
+    .filter(
+      (article) =>
+        filter === 'all' ||
+        article.category === filter
+    )
+    .sort(
+      (a, b) =>
+        new Date(b.publishedAt).getTime() -
+        new Date(a.publishedAt).getTime()
+    );
+}, [rankedArticles, filter, profile]);
+
+
+
 
   const visibleArticles = filteredArticles.slice(
     0,
@@ -107,18 +138,36 @@ export function NewsWidget() {
       icon={<Newspaper />}
       className="dashboard__news"
       action={
-        <Button
-          type="text"
-          icon={<RefreshCw size={18} />}
-          loading={loading}
-          onClick={refresh}
-          aria-label="Обновить новости"
-        />
+        <div className="news-widget__actions">
+          <Tooltip title="Настройки рекомендаций">
+            <Button
+              type="text"
+              icon={
+                <SlidersHorizontal size={18} />
+              }
+              onClick={() =>
+                setAdaptationOpen(true)
+              }
+              aria-label="Настройки рекомендаций"
+            />
+          </Tooltip>
+
+          <Tooltip title="Обновить новости">
+            <Button
+              type="text"
+              icon={<RefreshCw size={18} />}
+              loading={loading}
+              onClick={refresh}
+              aria-label="Обновить новости"
+            />
+          </Tooltip>
+        </div>
       }
     >
       <div className="news-widget">
         <p className="news-widget__description">
-          Актуальные публикации из открытых RSS-источников.
+          Новостная лента адаптируется под
+          ваши интересы и оценки публикаций.
         </p>
 
         <div className="news-widget__filters">
@@ -141,6 +190,18 @@ export function NewsWidget() {
             </Button>
           ))}
         </div>
+
+        {filter === 'personal' && (
+          <div className="news-widget__personal-info">
+            <SlidersHorizontal size={15} />
+
+            <span>
+                Лента учитывает ваши интересы, оценки,
+                свежесть публикаций и разнообразие категорий.
+                Оценивайте новости, чтобы улучшить рекомендации.
+            </span>
+          </div>
+        )}
 
         {data && (
           <div className="news-widget__status">
@@ -189,17 +250,20 @@ export function NewsWidget() {
 
         {loading && !data ? (
           <div className="news-widget__grid">
-            {Array.from({ length: 6 }, (_, index) => (
-              <div
-                key={index}
-                className="news-card"
-              >
-                <Skeleton
-                  active
-                  paragraph={{ rows: 3 }}
-                />
-              </div>
-            ))}
+            {Array.from(
+              { length: PAGE_SIZE },
+              (_, index) => (
+                <div
+                  key={index}
+                  className="news-card"
+                >
+                  <Skeleton
+                    active
+                    paragraph={{ rows: 3 }}
+                  />
+                </div>
+              )
+            )}
           </div>
         ) : data ? (
           visibleArticles.length > 0 ? (
@@ -234,7 +298,8 @@ export function NewsWidget() {
             block
             onClick={() =>
               setVisibleCount(
-                (previous) => previous + PAGE_SIZE
+                (previous) =>
+                  previous + PAGE_SIZE
               )
             }
           >
@@ -248,6 +313,11 @@ export function NewsWidget() {
           по ссылкам на оригиналы.
         </p>
       </div>
+
+      <AdaptationModal
+        open={adaptationOpen}
+        onClose={() => setAdaptationOpen(false)}
+      />
     </Widget>
   );
 }

@@ -241,18 +241,18 @@ export const useAppStore = create<AppState>()(
       // News adaptation
       setNewsFeedback: (articleId, category, value) =>
         set((state) => {
-          const feedback = { ...state.newsFeedback };
-
-          if (feedback[articleId]?.value === value) {
-            delete feedback[articleId];
-          } else {
-            feedback[articleId] = {
-              articleId,
-              category,
-              value,
-              createdAt: new Date().toISOString(),
-            };
-          }
+        const feedback = { ...state.newsFeedback };
+        const existing = feedback[articleId];
+            if (existing?.value === value) {
+                delete feedback[articleId];
+            } else {
+                feedback[articleId] = {
+                    articleId,
+                    category,
+                    value,
+                    createdAt: new Date().toISOString(),
+                };
+                    }
 
           return { newsFeedback: feedback };
         }),
