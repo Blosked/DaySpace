@@ -1,6 +1,10 @@
 
-import { Avatar, Button, Tooltip } from 'antd';
-import { LayoutGrid, Settings, UserRound } from 'lucide-react';
+import { Avatar, Tooltip } from 'antd';
+import {
+  LayoutGrid,
+  ChevronDown,
+  UserRound,
+} from 'lucide-react';
 
 import { useAppStore } from '../../store/useAppStore';
 
@@ -13,37 +17,29 @@ interface HeaderProps {
 export function Header({
   onProfileClick,
 }: HeaderProps) {
-  const profile = useAppStore((state) => state.profile);
+  const profile = useAppStore(
+    (state) => state.profile
+  );
 
   return (
-    <header className="app-header">
-      <div className="app-header__container">
-        <div className="app-header__brand">
-          <div className="app-header__logo">
+    <header className="header">
+      <div className="header__container">
+        <div className="header__brand">
+          <div className="header__logo">
             <LayoutGrid size={22} />
           </div>
 
-          <span className="app-header__name">
+          <span className="header__brand-name">
             DaySpace
           </span>
         </div>
 
-        <div className="app-header__actions">
-          <Tooltip title="Настройки профиля">
-            <Button
-              type="text"
-              shape="circle"
-              aria-label="Настройки профиля"
-              icon={<Settings size={20} />}
-              onClick={onProfileClick}
-            />
-          </Tooltip>
-
-          <Button
-            type="text"
-            className="app-header__profile"
+        <Tooltip title="Редактировать профиль">
+          <button
+            type="button"
+            className="header__profile"
             onClick={onProfileClick}
-            aria-label="Открыть профиль"
+            aria-label="Редактировать профиль"
           >
             <Avatar
               size={36}
@@ -60,11 +56,16 @@ export function Header({
               {profile?.name.charAt(0).toUpperCase()}
             </Avatar>
 
-            <span className="app-header__username">
-              {profile?.name ?? 'Профиль'}
+            <span className="header__username">
+              {profile?.name ?? 'Мой профиль'}
             </span>
-          </Button>
-        </div>
+
+            <ChevronDown
+              size={16}
+              className="header__chevron"
+            />
+          </button>
+        </Tooltip>
       </div>
     </header>
   );

@@ -1,5 +1,5 @@
 
-import { Button, Tag } from 'antd';
+import { App, Button, Tag } from 'antd';
 
 import {
   ExternalLink,
@@ -32,6 +32,8 @@ interface NewsCardProps {
 export function NewsCard({
   article,
 }: NewsCardProps) {
+  const { message: messageApi } = App.useApp();
+
   const category = NEWS_CATEGORIES.find(
     (item) => item.value === article.category
   );
@@ -46,11 +48,28 @@ export function NewsCard({
   );
 
   const handleFeedback = (value: 1 | -1) => {
+    const isRemoving = feedback === value;
+
     setNewsFeedback(
       article.id,
       article.category,
       value
     );
+
+    if (isRemoving) {
+      messageApi.info('Оценка отменена');
+      return;
+    }
+
+    if (value === 1) {
+      messageApi.success(
+        'Положительная оценка учтена в рекомендациях'
+      );
+    } else {
+      messageApi.info(
+        'Отрицательная оценка учтена в рекомендациях'
+      );
+    }
   };
 
   return (

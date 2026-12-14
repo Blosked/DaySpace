@@ -227,15 +227,26 @@ export function diversifyNews(
 }
 
 
+
 export function getPersonalNews(
   articles: RankedNewsArticle[],
-  interests: NewsCategory[]
+  interests: NewsCategory[],
+  feedback: Record<string, NewsFeedback> = {}
 ): RankedNewsArticle[] {
   const personalArticles = articles.filter(
-    (article) =>
-      interests.includes(article.category) ||
-      article.adaptationScore > 0
+    (article) => {
+      const isRelevant =
+        interests.includes(article.category) ||
+        article.adaptationScore > 0;
+
+      const isRated = Boolean(
+        feedback[article.id]
+      );
+
+      return isRelevant && !isRated;
+    }
   );
 
   return diversifyNews(personalArticles);
 }
+

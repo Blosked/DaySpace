@@ -1,219 +1,79 @@
-
 import { useMemo, useState } from 'react';
-
-import {
-  Alert,
-  Button,
-  Empty,
-  Skeleton,
-  Tooltip,
-} from 'antd';
-
-import {
-  Newspaper,
-  RefreshCw,
-  SlidersHorizontal,
-} from 'lucide-react';
-
+import { Alert, Button, Empty, Skeleton, Tooltip } from 'antd';
+import { Newspaper, RefreshCw, Clock } from 'lucide-react';
 import dayjs from 'dayjs';
-
 import { Widget } from '../../components/Widget/Widget';
 import { useAppStore } from '../../store/useAppStore';
 import { useNews } from '../../hooks/useNews';
 import { NEWS_CATEGORIES } from '../../data/categories';
-import {
-  rankNews,
-  getPersonalNews,
-} from '../../utils/recommendations';
-
-import type { NewsCategory } from '../../types';
-
+import { rankNews, getPersonalNews } from '../../utils/recommendations';
 import { NewsCard } from './NewsCard';
 import { AdaptationModal } from './AdaptationModal';
-
+import { NewsNavigation, type NewsTab } from './NewsNavigation';
+import { NewsCategoryFilter, type CategoryFilter } from './NewsCategoryFilter';
+import { NewsPersonalization } from './NewsPersonalization';
 import './NewsWidget.scss';
 
-type NewsFilter =
-  | 'personal'
-  | 'all'
-  | NewsCategory;
-
 const PAGE_SIZE = 6;
+const headings: Record<NewsTab, string> = {
+  personal: 'Рекомендовано для тебя', all: 'Последние публикации',
+  liked: 'Понравившиеся публикации', disliked: 'Неинтересные публикации',
+};
 
 export function NewsWidget() {
-  const profile = useAppStore(
-    (state) => state.profile
-  );
+  const profile = useAppStore(state => state.profile);
+  const feedback = useAppStore(state => state.newsFeedback);
+  const { data, loading, error, refresh } = useNews();
+  const [activeTab, setActiveTab] = useState<NewsTab>('personal');
+  const [activeCategory, setActiveCategory] = useState<CategoryFilter>('all');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [adaptationOpen, setAdaptationOpen] = useState(false);
 
-  const feedback = useAppStore(
-    (state) => state.newsFeedback
-  );
+  const rankedArticles = useMemo(() => rankNews(data?.articles ?? [], profile?.interests ?? [], feedback), [data, profile, feedback]);
+  const feeds = useMemo(() => {
+    const all = [...rankedArticles].sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+    return {
+      personal: getPersonalNews(rankedArticles, profile?.interests ?? [], feedback),
+      all,
+      liked: all.filter(article => feedback[article.id]?.value === 1),
+      disliked: all.filter(article => feedback[article.id]?.value === -1),
+    };
+  }, [rankedArticles, profile, feedback]);
 
-  const {
-    data,
-    loading,
-    error,
-    refresh,
-  } = useNews();
+  const currentFeed = feeds[activeTab];
+  const categories = NEWS_CATEGORIES.filter(item => activeTab === 'all' || currentFeed.some(article => article.category === item.value)).map(item => item.value);
+  // Keep the selected topic even if its last article is rated, so the feed does not jump to another topic.
+  const availableCategories = activeCategory !== 'all' && !categories.includes(activeCategory) ? [...categories, activeCategory] : categories;
+  const effectiveCategory = activeCategory;
+  const filteredArticles = effectiveCategory === 'all' ? currentFeed : currentFeed.filter(article => article.category === effectiveCategory);
+  const visibleArticles = filteredArticles.slice(0, visibleCount);
+  const counts = { personal: feeds.personal.length, all: feeds.all.length, liked: feeds.liked.length, disliked: feeds.disliked.length };
 
-  const [filter, setFilter] =
-    useState<NewsFilter>('personal');
-
-  const [visibleCount, setVisibleCount] =
-    useState(PAGE_SIZE);
-
-  const [adaptationOpen, setAdaptationOpen] =
-    useState(false);
-
-  const rankedArticles = useMemo(
-    () =>
-      rankNews(
-        data?.articles ?? [],
-        profile?.interests ?? [],
-        feedback
-      ),
-    [data, profile, feedback]
-  );
-
-
-
-
-const filteredArticles = useMemo(() => {
-  if (filter === 'personal') {
-    return getPersonalNews(
-      rankedArticles,
-      profile?.interests ?? []
-    );
-  }
-
-  return rankedArticles
-    .filter(
-      (article) =>
-        filter === 'all' ||
-        article.category === filter
-    )
-    .sort(
-      (a, b) =>
-        new Date(b.publishedAt).getTime() -
-        new Date(a.publishedAt).getTime()
-    );
-}, [rankedArticles, filter, profile]);
-
-
-
-
-  const visibleArticles = filteredArticles.slice(
-    0,
-    visibleCount
-  );
-
-  const filters: {
-    value: NewsFilter;
-    label: string;
-  }[] = [
-    {
-      value: 'personal',
-      label: 'Для вас',
-    },
-    {
-      value: 'all',
-      label: 'Все',
-    },
-    ...NEWS_CATEGORIES.map((category) => ({
-      value: category.value,
-      label: `${category.emoji} ${category.label}`,
-    })),
-  ];
-
-  const handleFilterChange = (
-    value: NewsFilter
-  ) => {
-    setFilter(value);
+  function handleTabChange(tab: NewsTab) {
+    setActiveTab(tab);
+    setActiveCategory('all');
     setVisibleCount(PAGE_SIZE);
-  };
+  }
+  function handleCategoryChange(category: CategoryFilter) {
+    setActiveCategory(category);
+    setVisibleCount(PAGE_SIZE);
+  }
+  const emptyDescription = effectiveCategory !== 'all' ? 'В этой теме пока нет публикаций' : activeTab === 'personal' ? 'Пока нет новых рекомендаций' : activeTab === 'liked' ? 'Пока нет понравившихся публикаций' : activeTab === 'disliked' ? 'Пока нет отрицательно оценённых публикаций' : 'Пока нет новостей';
 
   return (
-    <Widget
-      title="Новости для вас"
-      icon={<Newspaper />}
-      className="dashboard__news"
-      action={
-        <div className="news-widget__actions">
-          <Tooltip title="Настройки рекомендаций">
-            <Button
-              type="text"
-              icon={
-                <SlidersHorizontal size={18} />
-              }
-              onClick={() =>
-                setAdaptationOpen(true)
-              }
-              aria-label="Настройки рекомендаций"
-            />
-          </Tooltip>
-
-          <Tooltip title="Обновить новости">
-            <Button
-              type="text"
-              icon={<RefreshCw size={18} />}
-              loading={loading}
-              onClick={refresh}
-              aria-label="Обновить новости"
-            />
-          </Tooltip>
-        </div>
-      }
-    >
+    <Widget title="Новостная лента" icon={<Newspaper />} className="dashboard__news" action={
+      <Tooltip title="Обновить новости">
+        <Button type="text" icon={<RefreshCw size={18} />} loading={loading} onClick={refresh} aria-label="Обновить новости" />
+      </Tooltip>
+    }>
       <div className="news-widget">
-        <p className="news-widget__description">
-          Новостная лента адаптируется под
-          ваши интересы и оценки публикаций.
-        </p>
-
-        <div className="news-widget__filters">
-          {filters.map((item) => (
-            <Button
-              key={item.value}
-              size="small"
-              shape="round"
-              type={
-                filter === item.value
-                  ? 'primary'
-                  : 'default'
-              }
-              aria-pressed={filter === item.value}
-              onClick={() =>
-                handleFilterChange(item.value)
-              }
-            >
-              {item.label}
-            </Button>
-          ))}
+        <NewsPersonalization interests={profile?.interests ?? []} onSettings={() => setAdaptationOpen(true)} />
+        <NewsNavigation value={activeTab} counts={counts} onChange={handleTabChange} />
+        <NewsCategoryFilter value={effectiveCategory} categories={availableCategories} onChange={handleCategoryChange} />
+        <div className="news-widget__section-heading">
+          <h3>{headings[activeTab]} {data && <span className="news-widget__result-count">{filteredArticles.length}</span>}</h3>
+          {data && <div className="news-widget__status"><Clock size={14} aria-hidden="true" /> Обновлено: {dayjs(data.updatedAt).format('D MMMM, HH:mm')}</div>}
         </div>
-
-        {filter === 'personal' && (
-          <div className="news-widget__personal-info">
-            <SlidersHorizontal size={15} />
-
-            <span>
-                Лента учитывает ваши интересы, оценки,
-                свежесть публикаций и разнообразие категорий.
-                Оценивайте новости, чтобы улучшить рекомендации.
-            </span>
-          </div>
-        )}
-
-        {data && (
-          <div className="news-widget__status">
-            Обновлено:{' '}
-            {dayjs(data.updatedAt).format(
-              'D MMMM, HH:mm'
-            )}
-            {' · '}
-            Найдено: {filteredArticles.length}
-          </div>
-        )}
-
         {error && (
           <Alert
             type="error"
@@ -278,12 +138,12 @@ const filteredArticles = useMemo(() => {
           ) : (
             <Empty
               image={Empty.PRESENTED_IMAGE_SIMPLE}
-              description="В этой категории пока нет новостей"
+              description={emptyDescription}
             >
-              {filter !== 'all' && (
+              {(activeTab !== 'all' || effectiveCategory !== 'all') && (
                 <Button
                   onClick={() =>
-                    handleFilterChange('all')
+                    handleTabChange('all')
                   }
                 >
                   Показать все новости
@@ -295,7 +155,7 @@ const filteredArticles = useMemo(() => {
 
         {visibleCount < filteredArticles.length && (
           <Button
-            block
+            className="news-widget__more"
             onClick={() =>
               setVisibleCount(
                 (previous) =>

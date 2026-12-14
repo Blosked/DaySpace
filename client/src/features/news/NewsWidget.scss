@@ -4,16 +4,6 @@
   flex-direction: column;
   gap: 20px;
 
-  &__description {
-    font-size: 14px;
-    color: var(--color-text-secondary);
-  }
-
-  &__filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
 
   &__status {
     font-size: 12px;
@@ -138,34 +128,6 @@
   }
 }
 
-
-.news-widget {
-  &__actions {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  &__personal-info {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    padding: 12px 14px;
-
-    font-size: 12px;
-    line-height: 1.6;
-
-    color: var(--color-primary);
-    background: var(--color-primary-light);
-
-    border-radius: var(--radius-md);
-
-    svg {
-      flex-shrink: 0;
-    }
-  }
-}
 
 .news-card {
   &__reason {
@@ -417,4 +379,47 @@
   .adaptation-weight__fill {
     transition: none;
   }
+}
+
+.news-personalization {
+  display: flex; align-items: center; gap: 16px; padding: 18px;
+  background: #f7f5ff; border: 1px solid #e8e3fa; border-radius: var(--radius-md);
+  &__icon { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border-radius: 12px; background: #eae5ff; color: var(--color-primary); }
+  &__body { flex: 1; min-width: 0; }
+  h3 { font-size: 15px; font-weight: 600; color: var(--color-text); }
+  p { margin-top: 4px; font-size: 13px; line-height: 1.6; color: var(--color-text-secondary); }
+  &__interests { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 10px; font-size: 12px; color: var(--color-text-secondary); }
+  &__tag { padding: 3px 9px; border-radius: 6px; background: #fff; color: var(--color-primary); }
+  &__settings { flex-shrink: 0; color: var(--color-primary); }
+}
+.news-navigation {
+  display: flex; flex-wrap: wrap; gap: 8px 24px; border-bottom: 1px solid var(--color-border);
+  &__item { display: flex; align-items: center; gap: 7px; padding: 12px 2px; margin-bottom: -1px; border: 0; border-bottom: 3px solid transparent; background: transparent; color: var(--color-text-secondary); font-size: 14px; font-weight: 500; cursor: pointer; }
+  &__item:hover, &__item.is-active { color: var(--color-primary); }
+  &__item.is-active { border-bottom-color: var(--color-primary); }
+  &__count { padding: 2px 7px; border-radius: 6px; background: #f0f0f5; font-size: 11px; font-variant-numeric: tabular-nums; }
+  &__item.is-active &__count { background: var(--color-primary-light); }
+}
+.news-topics {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  &__item { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 7px 12px; border: 1px solid transparent; border-radius: 9px; background: var(--color-background); color: var(--color-text-secondary); font-size: 13px; cursor: pointer; }
+  &__item:hover, &__item.is-active { color: var(--color-primary); background: var(--color-primary-light); }
+  &__item.is-active { border-color: #d8d1fa; font-weight: 600; }
+}
+.news-navigation__item:focus-visible, .news-topics__item:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.news-widget {
+  &__section-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+  &__section-heading h3 { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 17px; font-weight: 600; }
+  &__result-count { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); background: var(--color-background); border-radius: 6px; padding: 3px 8px; }
+  &__status { display: flex; align-items: center; gap: 6px; }
+  &__more { align-self: center; min-width: 180px; }
+}
+@media (max-width: 700px) {
+  .news-personalization { flex-wrap: wrap; gap: 12px; padding: 14px; align-items: flex-start; }
+  .news-personalization__settings { width: 100%; }
+  .news-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; }
+  .news-navigation__item { font-size: 12px; gap: 5px; }
+  .news-navigation__item svg { flex-shrink: 0; }
+  .news-topics__item { font-size: 12px; padding: 6px 9px; }
+  .news-card__feedback .ant-btn { min-width: 0; flex: 1 1 auto; }
 }
