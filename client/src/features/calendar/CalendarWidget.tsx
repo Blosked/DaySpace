@@ -45,6 +45,7 @@ export function CalendarWidget() {
       <div className="calendar-widget">
         <Calendar
           fullscreen={false}
+          mode="month"
           value={dayjs(selectedDate)}
           onSelect={(date, info) => {
             if (info.source === 'date') {

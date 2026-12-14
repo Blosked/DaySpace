@@ -1,0 +1,144 @@
+
+:root {
+  color-scheme: light;
+
+  // Основные цвета
+  --color-primary: #635bdb;
+  --color-primary-light: #eeebff;
+
+  // Поверхности
+  --color-background: #f5f6fa;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f8f8fc;
+
+  // Текст и границы
+  --color-text: #24243a;
+  --color-text-secondary: #717184;
+  --color-border: #e9e9f0;
+
+  // Успешные действия
+  --color-success: #27845e;
+  --color-success-light: #f4faf7;
+  --color-success-border: #d7eddf;
+  --color-success-contrast: #ffffff;
+  --color-success-hover: #206d4d;
+
+  // Ошибки и отрицательные действия
+  --color-danger: #c83e50;
+  --color-danger-light: #fff1f2;
+
+  // Предупреждения
+  --color-warning: #e59435;
+  --color-warning-light: #fff7e8;
+
+  // Акцентные поверхности
+  --color-accent-surface: #f4f1ff;
+  --color-accent-elevated: #e7e0ff;
+  --color-accent-border: #e8e3fa;
+
+  // Теги
+  --color-tag-background: #eeebff;
+  --color-tag-text: #5148b8;
+
+  // Счётчики
+  --color-counter-background: #ebebf1;
+  --color-counter-text: #626275;
+
+  // Аффирмация
+  --color-affirmation-start: #eeebff;
+  --color-affirmation-end: #f7f3ff;
+  --color-affirmation-text: #514783;
+
+  // Кубик
+  --color-dice-surface: #f2efff;
+  --color-dice-edge: #c7bff0;
+  --color-dice-dot: #8c80e5;
+
+  // Графики
+  --color-chart-bar: #b3acef;
+  --color-chart-track: #efeff4;
+  --color-chart-marker: #b9b9c5;
+
+  // Карта активности
+  --color-heatmap-0: #ebebf1;
+  --color-heatmap-1: #f3d9d9;
+  --color-heatmap-2: #d7efe3;
+  --color-heatmap-3: #a4d9bd;
+  --color-heatmap-4: #65bd94;
+  --color-heatmap-5: #36a879;
+
+  // Тени
+  --shadow-card: 0 4px 24px rgba(36, 36, 58, 0.04);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  // Основные цвета
+  --color-primary: #ada5ff;
+  --color-primary-light: #2b2543;
+
+  // Поверхности
+  --color-background: #12121c;
+  --color-surface: #1c1c2a;
+  --color-surface-hover: #252536;
+
+  // Текст и границы
+  --color-text: #f0f0f6;
+  --color-text-secondary: #b5b5c9;
+  --color-border: #303042;
+
+  // Успешные действия
+  --color-success: #65cf9e;
+  --color-success-light: #20372f;
+  --color-success-border: #304c40;
+  --color-success-contrast: #12121c;
+  --color-success-hover: #80dfb1;
+
+  // Ошибки и отрицательные действия
+  --color-danger: #f0808b;
+  --color-danger-light: #3c252d;
+
+  // Предупреждения
+  --color-warning: #f1b86c;
+  --color-warning-light: #3b3024;
+
+  // Акцентные поверхности
+  --color-accent-surface: #2b2543;
+  --color-accent-elevated: #3b315b;
+  --color-accent-border: #40365b;
+
+  // Теги
+  --color-tag-background: #302748;
+  --color-tag-text: #c9c2ff;
+
+  // Счётчики
+  --color-counter-background: #303042;
+  --color-counter-text: #c0c0d2;
+
+  // Аффирмация
+  --color-affirmation-start: #2b2543;
+  --color-affirmation-end: #252238;
+  --color-affirmation-text: #e1dcff;
+
+  // Кубик
+  --color-dice-surface: #35304e;
+  --color-dice-edge: #252238;
+  --color-dice-dot: #a59cff;
+
+  // Графики
+  --color-chart-bar: #655b9f;
+  --color-chart-track: #303042;
+  --color-chart-marker: #77778f;
+
+  // Карта активности
+  --color-heatmap-0: #303042;
+  --color-heatmap-1: #503039;
+  --color-heatmap-2: #254438;
+  --color-heatmap-3: #32644c;
+  --color-heatmap-4: #41976d;
+  --color-heatmap-5: #36a879;
+
+  // Тени
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.15);
+}

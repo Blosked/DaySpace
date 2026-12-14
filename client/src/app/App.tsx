@@ -1,4 +1,5 @@
-
+import { theme } from 'antd';
+import { useTheme } from '../hooks/useTheme';
 import { useState } from 'react';
 import { App as AntApp, ConfigProvider, Empty, Tag } from 'antd';
 import ruRU from 'antd/locale/ru_RU';
@@ -33,19 +34,48 @@ export default function App() {
   const profile = useAppStore((state) => state.profile);
 
   const [profileOpen, setProfileOpen] = useState(false);
-
+  const { isDark } = useTheme();
+  
   return (
-    <ConfigProvider
-      locale={ruRU}
-      theme={{
-        token: {
-          colorPrimary: '#635bdb',
-          borderRadius: 10,
-          fontFamily:
-            "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
-        },
-      }}
-    >
+<ConfigProvider
+  locale={ruRU}
+  theme={{
+    algorithm: isDark
+      ? theme.darkAlgorithm
+      : theme.defaultAlgorithm,
+
+    token: {
+      colorPrimary: isDark
+        ? '#a59cff'
+        : '#635bdb',
+
+      colorBgContainer: isDark
+        ? '#1c1c2a'
+        : '#ffffff',
+
+      colorBgElevated: isDark
+        ? '#252536'
+        : '#ffffff',
+
+      colorText: isDark
+        ? '#eeeef5'
+        : '#24243a',
+
+      colorTextSecondary: isDark
+        ? '#a2a2b8'
+        : '#717184',
+
+      colorBorder: isDark
+        ? '#303042'
+        : '#e9e9f0',
+
+      borderRadius: 10,
+
+      fontFamily:
+        'Inter, Segoe UI, sans-serif',
+    },
+  }}
+>
       <AntApp>
         <Header
           onProfileClick={() => setProfileOpen(true)}

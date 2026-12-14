@@ -37,9 +37,8 @@ export function RecommendationReason({
   const content = (
     <div className="recommendation-reason">
       <p className="recommendation-reason__description">
-        Рейтинг рассчитывается на основе
-        ваших интересов, оценок новостей
-        и даты публикации.
+        Позиция новости в персональной ленте
+        также зависит от разнообразия категорий.
       </p>
 
       {factors.map((factor) => (

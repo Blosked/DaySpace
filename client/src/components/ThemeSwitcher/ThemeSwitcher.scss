@@ -1,0 +1,31 @@
+.theme-switcher {
+  &__trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    color: var(--color-text-secondary);
+    border-radius: var(--radius-md);
+
+    &:hover {
+      color: var(--color-primary) !important;
+      background: var(--color-primary-light) !important;
+    }
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    min-width: 120px;
+  }
+
+  &__check {
+    color: var(--color-primary);
+  }
+}

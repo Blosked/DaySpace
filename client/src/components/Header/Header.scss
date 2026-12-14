@@ -1,7 +1,6 @@
 
 .header {
   width: 100%;
-
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
 
@@ -21,8 +20,6 @@
     display: flex;
     align-items: center;
     gap: 12px;
-
-    flex-shrink: 0;
   }
 
   &__logo {
@@ -33,18 +30,28 @@
     width: 40px;
     height: 40px;
 
+    background: #635bdb;
     color: #ffffff;
-    background: var(--color-primary);
 
-    border-radius: 12px;
+    border-radius: var(--radius-md);
   }
 
   &__brand-name {
     font-size: 21px;
     font-weight: 700;
-    letter-spacing: -0.5px;
-
     color: var(--color-text);
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__separator {
+    width: 1px;
+    height: 28px;
+    background: var(--color-border);
   }
 
   &__profile {
@@ -52,23 +59,16 @@
     align-items: center;
     gap: 10px;
 
-    min-width: 0;
     padding: 6px 10px;
 
-    font-family: inherit;
-    font-size: 14px;
-
-    color: var(--color-text);
     background: transparent;
-
-    border: 1px solid transparent;
+    border: none;
     border-radius: var(--radius-md);
 
+    color: var(--color-text);
     cursor: pointer;
 
-    transition:
-      background 0.2s ease,
-      border-color 0.2s ease;
+    transition: background 0.2s ease;
 
     &:hover {
       background: var(--color-primary-light);
@@ -78,10 +78,13 @@
       outline: 2px solid var(--color-primary);
       outline-offset: 2px;
     }
+  }
 
-    .ant-avatar {
-      flex-shrink: 0;
-    }
+  &__avatar {
+    flex-shrink: 0;
+
+    background: var(--color-primary-light);
+    color: var(--color-primary);
   }
 
   &__username {
@@ -91,7 +94,9 @@
     text-overflow: ellipsis;
     white-space: nowrap;
 
+    font-size: 14px;
     font-weight: 500;
+    color: var(--color-text);
   }
 
   &__chevron {
@@ -118,6 +123,14 @@
 
     &__brand-name {
       font-size: 19px;
+    }
+
+    &__actions {
+      gap: 6px;
+    }
+
+    &__separator {
+      height: 24px;
     }
 
     &__username {

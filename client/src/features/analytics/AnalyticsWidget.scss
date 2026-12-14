@@ -1,14 +1,14 @@
 
 .analytics-widget {
-  --analytics-chart-bar: #b3acef;
-  --analytics-warning: #e59435;
+  --analytics-chart-bar: var(--color-chart-bar);
+  --analytics-warning: var(--color-warning);
 
-  --analytics-heatmap-0: #ebebf1;
-  --analytics-heatmap-1: #f3d9d9;
-  --analytics-heatmap-2: #d7efe3;
-  --analytics-heatmap-3: #a4d9bd;
-  --analytics-heatmap-4: #65bd94;
-  --analytics-heatmap-5: #36a879;
+  --analytics-heatmap-0: var(--color-heatmap-0);
+  --analytics-heatmap-1: var(--color-heatmap-1);
+  --analytics-heatmap-2: var(--color-heatmap-2);
+  --analytics-heatmap-3: var(--color-heatmap-3);
+  --analytics-heatmap-4: var(--color-heatmap-4);
+  --analytics-heatmap-5: var(--color-heatmap-5);
 
   display: flex;
   flex-direction: column;

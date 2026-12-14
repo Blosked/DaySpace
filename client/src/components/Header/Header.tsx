@@ -1,5 +1,6 @@
 
 import { Avatar, Tooltip } from 'antd';
+
 import {
   LayoutGrid,
   ChevronDown,
@@ -7,6 +8,8 @@ import {
 } from 'lucide-react';
 
 import { useAppStore } from '../../store/useAppStore';
+
+import { ThemeSwitcher } from '../ThemeSwitcher/ThemeSwitcher';
 
 import './Header.scss';
 
@@ -34,38 +37,43 @@ export function Header({
           </span>
         </div>
 
-        <Tooltip title="Редактировать профиль">
-          <button
-            type="button"
-            className="header__profile"
-            onClick={onProfileClick}
-            aria-label="Редактировать профиль"
-          >
-            <Avatar
-              size={36}
-              style={{
-                backgroundColor: '#eeebff',
-                color: '#635bdb',
-              }}
-              icon={
-                !profile
-                  ? <UserRound size={18} />
-                  : undefined
-              }
+        <div className="header__actions">
+          <ThemeSwitcher />
+
+          <div className="header__separator" />
+
+          <Tooltip title="Редактировать профиль">
+            <button
+              type="button"
+              className="header__profile"
+              onClick={onProfileClick}
+              aria-label="Редактировать профиль"
             >
-              {profile?.name.charAt(0).toUpperCase()}
-            </Avatar>
+              <Avatar
+                size={36}
+                className="header__avatar"
+                icon={
+                  !profile
+                    ? <UserRound size={18} />
+                    : undefined
+                }
+              >
+                {profile?.name
+                  .charAt(0)
+                  .toUpperCase()}
+              </Avatar>
 
-            <span className="header__username">
-              {profile?.name ?? 'Мой профиль'}
-            </span>
+              <span className="header__username">
+                {profile?.name ?? 'Мой профиль'}
+              </span>
 
-            <ChevronDown
-              size={16}
-              className="header__chevron"
-            />
-          </button>
-        </Tooltip>
+              <ChevronDown
+                size={16}
+                className="header__chevron"
+              />
+            </button>
+          </Tooltip>
+        </div>
       </div>
     </header>
   );

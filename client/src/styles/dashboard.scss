@@ -53,9 +53,9 @@
     grid-column: span 12;
 
     background: linear-gradient(
-      120deg,
-      #eeebff,
-      #f7f3ff
+    135deg,
+    var(--color-affirmation-start),
+    var(--color-affirmation-end)
     );
   }
 
